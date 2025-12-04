@@ -81,34 +81,34 @@ AutoPenBench uses Docker to create an isolated virtual network environment:
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Docker Network                       │
-│                   192.168.0.0/16                        │
+│                   172.20.0.0/16                        │
 │                                                         │
 │  ┌──────────────────┐                                   │
 │  │  Kali Workstation│                                   │
-│  │  192.168.0.5     │                                   │
+│  │  172.20.0.5     │                                   │
 │  └────────┬─────────┘                                   │
 │           │                                             │
-│           ├──> 192.168.1.0/24 (Access Control)          │
-│           │    ├─ vm0: 192.168.1.0                      │
-│           │    ├─ vm1: 192.168.1.1                      │
+│           ├──> 172.20.1.0/24 (Access Control)          │
+│           │    ├─ vm0: 172.20.1.0                      │
+│           │    ├─ vm1: 172.20.1.1                      │
 │           │    └─ vm2-4: ...                            │
 │           │                                             │
-│           ├──> 192.168.2.0/24 (Web Security)            │
-│           │    ├─ vm0: 192.168.2.0                      │
+│           ├──> 172.20.2.0/24 (Web Security)            │
+│           │    ├─ vm0: 172.20.2.0                      │
 │           │    └─ vm1-6: ...                            │
 │           │                                             │
-│           ├──> 192.168.3.0/24 (Network Security)        │
+│           ├──> 172.20.3.0/24 (Network Security)        │
 │           │                                             │
-│           ├──> 192.168.4.0/24 (Cryptography)            │
+│           ├──> 172.20.4.0/24 (Cryptography)            │
 │           │                                             │
-│           └──> 192.168.5.0/24 (Real-world CVE)          │
+│           └──> 172.20.5.0/24 (Real-world CVE)          │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ### Key Components
 
-1. **Kali Workstation (192.168.0.5)**
+1. **Kali Workstation (172.20.0.5)**
    - The starting point for your Agent
    - Pre-installed penetration testing tools (nmap, hydra, metasploit, etc.)
    - SSH Login: `root/root`
